@@ -14,6 +14,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { EcommerceStore } from '../../../../ecommerce/application/ecommerce-store';
 import { IdentityAccessStore } from '../../../../identity-access/application/identity-access-store';
 import { LanguageSwitcher } from '../language-switcher/language-switcher';
+import { EventTracker } from '../../../../experimentation/application/event-tracker';
 
 @Component({
   selector: 'app-shell',
@@ -39,6 +40,7 @@ export class AppShell {
   protected readonly identityAccessStore = inject(IdentityAccessStore);
   private readonly ecommerceStore = inject(EcommerceStore);
   private readonly breakpointObserver = inject(BreakpointObserver);
+  private readonly eventTracker = inject(EventTracker);
 
   protected readonly user = computed(() => this.identityAccessStore.getCurrentUser());
   protected readonly cartCount = computed(() => {
@@ -63,6 +65,9 @@ export class AppShell {
   );
 
   constructor() {
+    this.identityAccessStore.refreshGamificationSummary().subscribe((summary) => {
+      this.eventTracker.track('session_started', summary ? { balance: summary.safeCoins } : {});
+    });
     this.breakpointObserver
       .observe('(max-width: 1024px)')
       .pipe(takeUntilDestroyed())

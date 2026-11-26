@@ -7,6 +7,8 @@ import { AuthenticatedUserResponse } from '../infrastructure/authentication.reso
 import { ProfileResource } from '../infrastructure/profile.resources';
 import { GamificationApi } from '../../gamification/infrastructure/gamification-api';
 import { GamificationSummaryResource } from '../../gamification/infrastructure/gamification-summary.resource';
+import { EventTracker } from '../../experimentation/application/event-tracker';
+import { ExperimentStore } from '../../experimentation/application/experiment-store';
 
 @Injectable({ providedIn: 'root' })
 export class IdentityAccessStore {
@@ -28,6 +30,8 @@ export class IdentityAccessStore {
     private identityAccessApi: IdentityAccessApi,
     private sessionStorage: AuthSessionStorage,
     private gamificationApi: GamificationApi,
+    private eventTracker: EventTracker,
+    private experimentStore: ExperimentStore,
   ) {
     const user = this.sessionStorage.getUser();
     if (user && this.sessionStorage.getAccessToken()) {
@@ -101,6 +105,12 @@ export class IdentityAccessStore {
         postalCode: '00000',
         country: 'Peru',
       }).pipe(
+        switchMap(() => {
+          // The account exists and the user is still signed in: record the registration (it also
+          // gives the user the experiment variants) before the session is closed.
+          this.eventTracker.track('account_registered');
+          return this.eventTracker.flush();
+        }),
         switchMap(() => this.identityAccessApi.logout(user.refreshToken).pipe(catchError(() => of(null)))),
       )),
       tap(() => this.clearSession()),
@@ -133,6 +143,8 @@ export class IdentityAccessStore {
   }
 
   clearSession(): void {
+    this.eventTracker.reset();
+    this.experimentStore.reset();
     this.sessionStorage.clear();
     this.authenticatedUserSignal.set(null);
     this.currentProfileSignal.set(null);
