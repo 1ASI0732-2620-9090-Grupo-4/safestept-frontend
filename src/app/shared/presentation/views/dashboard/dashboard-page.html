@@ -17,6 +17,10 @@
 </div>
 }
 
+@if (showWelcomeGuide()) {
+<app-welcome-guide (closed)="onGuideClosed()" />
+}
+
 @if (user(); as currentUser) {
 <section class="hero-panel">
   <div class="hero-copy">

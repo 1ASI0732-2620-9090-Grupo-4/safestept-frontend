@@ -561,5 +561,19 @@
   },
   "app": {
     "title": "SafeStep"
+  },
+  "welcomeGuide": {
+    "eyebrow": "Welcome to SafeStep",
+    "skip": "Skip",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Got it",
+    "stepOf": "Step {{ current }} of {{ total }}",
+    "xpTitle": "Earn XP by practicing",
+    "xpText": "Every simulation you complete gives you XP. The more accurate your answers, the more XP you earn and the faster you level up.",
+    "coinsTitle": "Earn and spend SafeCoins",
+    "coinsText": "Passing a simulation also gives you SafeCoins. Spend them on discount coupons in the store to prepare your emergency kit for less.",
+    "missionsTitle": "Complete missions",
+    "missionsText": "Missions are small goals, like finishing a simulation or keeping a daily streak. Complete them to earn extra rewards and badges."
   }
 }

@@ -561,5 +561,19 @@
   },
   "app": {
     "title": "SafeStep"
+  },
+  "welcomeGuide": {
+    "eyebrow": "Te damos la bienvenida a SafeStep",
+    "skip": "Omitir",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "finish": "Entendido",
+    "stepOf": "Paso {{ current }} de {{ total }}",
+    "xpTitle": "Gana XP practicando",
+    "xpText": "Cada simulación que completas te da XP. Cuanto más precisas sean tus respuestas, más XP ganas y más rápido subes de nivel.",
+    "coinsTitle": "Gana y gasta SafeCoins",
+    "coinsText": "Aprobar una simulación también te da SafeCoins. Gástalas en cupones de descuento de la tienda para armar tu botiquín gastando menos.",
+    "missionsTitle": "Completa misiones",
+    "missionsText": "Las misiones son metas pequeñas, como terminar una simulación o mantener una racha diaria. Complétalas para ganar recompensas extra e insignias."
   }
 }

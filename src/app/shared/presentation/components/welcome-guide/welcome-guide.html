@@ -1,0 +1,32 @@
+<mat-card class="welcome-guide" appearance="outlined" data-testid="welcome-guide">
+  <mat-card-content>
+    <div class="guide-header">
+      <p class="eyebrow">{{ 'welcomeGuide.eyebrow' | translate }}</p>
+      <button mat-button type="button" class="guide-skip" data-testid="welcome-guide-skip" (click)="skip()">
+        {{ 'welcomeGuide.skip' | translate }}
+      </button>
+    </div>
+
+    <div class="guide-body">
+      <mat-icon class="guide-icon">{{ steps[step() - 1].icon }}</mat-icon>
+      <div>
+        <h3>{{ steps[step() - 1].titleKey | translate }}</h3>
+        <p>{{ steps[step() - 1].textKey | translate }}</p>
+      </div>
+    </div>
+
+    <div class="guide-footer">
+      <span class="guide-progress" data-testid="welcome-guide-progress">
+        {{ 'welcomeGuide.stepOf' | translate: { current: step(), total: steps.length } }}
+      </span>
+      <div class="guide-actions">
+        @if (step() > 1) {
+          <button mat-stroked-button type="button" (click)="previous()">{{ 'welcomeGuide.back' | translate }}</button>
+        }
+        <button mat-flat-button color="primary" type="button" data-testid="welcome-guide-next" (click)="next()">
+          {{ (step() < steps.length ? 'welcomeGuide.next' : 'welcomeGuide.finish') | translate }}
+        </button>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

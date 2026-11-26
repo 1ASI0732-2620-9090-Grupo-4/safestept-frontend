@@ -1,4 +1,4 @@
-import { Component, inject, computed } from '@angular/core';
+import { Component, inject, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -12,6 +12,10 @@ import { GamificationStore } from '../../../../gamification/application/gamifica
 import { EcommerceStore } from '../../../../ecommerce/application/ecommerce-store';
 import { StatisticsStore } from '../../../../statistics/application/statistics-store';
 import { MedicalSimulation } from '../../../../medical-simulation/domain/model/medical-simulation.entity';
+import { ExperimentStore } from '../../../../experimentation/application/experiment-store';
+import { WelcomeGuide } from '../../components/welcome-guide/welcome-guide';
+
+const GUIDE_DISMISSED_KEY = 'safestep.welcomeGuide.dismissed.';
 
 @Component({
   selector: 'app-dashboard-page',
@@ -23,6 +27,7 @@ import { MedicalSimulation } from '../../../../medical-simulation/domain/model/m
     MatIconModule,
     MatProgressBarModule,
     TranslatePipe,
+    WelcomeGuide,
   ],
   templateUrl: './dashboard-page.html',
   styleUrl: './dashboard-page.css',
@@ -33,6 +38,8 @@ export class DashboardPage {
   private readonly gamificationStore = inject(GamificationStore);
   private readonly statisticsStore = inject(StatisticsStore);
   private readonly ecommerceStore = inject(EcommerceStore);
+  private readonly experimentStore = inject(ExperimentStore);
+  private readonly guideDismissed = signal(false);
 
   protected readonly user = computed(() => this.identityAccessStore.getCurrentUser());
   protected readonly simulations = this.medicalSimulationStore.simulations;
@@ -61,6 +68,16 @@ export class DashboardPage {
       .slice(0, 2);
   });
 
+  /**
+   * The welcome guide is shown only to a new user, in the variant of the experiment that includes
+   * it, until the user closes it (US64). If the variants cannot be loaded the dashboard stays as is.
+   */
+  protected readonly showWelcomeGuide = computed(() => {
+    if (this.guideDismissed() || !this.experimentStore.seesWelcomeGuide()) return false;
+    if ((this.user()?.completedSimulations ?? 0) > 0) return false;
+    return !this.wasGuideDismissedBefore();
+  });
+
   protected readonly loading = computed(() =>
     this.identityAccessStore.loading() ||
     this.medicalSimulationStore.loading() ||
@@ -79,6 +96,27 @@ export class DashboardPage {
   });
 
   protected readonly hasErrors = computed(() => this.errors().length > 0);
+
+  constructor() {
+    this.experimentStore.load().subscribe();
+  }
+
+  protected onGuideClosed(): void {
+    this.guideDismissed.set(true);
+    try {
+      localStorage.setItem(GUIDE_DISMISSED_KEY + (this.experimentStore.userKey() ?? ''), '1');
+    } catch {
+      // Without local storage the guide may appear again on the next visit; the dashboard still works.
+    }
+  }
+
+  private wasGuideDismissedBefore(): boolean {
+    try {
+      return localStorage.getItem(GUIDE_DISMISSED_KEY + (this.experimentStore.userKey() ?? '')) === '1';
+    } catch {
+      return false;
+    }
+  }
 
   protected retry(): void {
     // Stores auto-load in their constructors; no manual retry needed.
