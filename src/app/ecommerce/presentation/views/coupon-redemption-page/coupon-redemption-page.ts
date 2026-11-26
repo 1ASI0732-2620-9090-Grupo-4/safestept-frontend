@@ -9,6 +9,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { EcommerceStore } from '../../../application/ecommerce-store';
 import { IdentityAccessStore } from '../../../../identity-access/application/identity-access-store';
 import { Coupon } from '../../../domain/model/coupon.entity';
+import { EventTracker } from '../../../../experimentation/application/event-tracker';
 
 @Component({
   selector: 'app-coupon-redemption-page',
@@ -32,7 +33,13 @@ export class CouponRedemptionPage {
   constructor(
     public store: EcommerceStore,
     public identityStore: IdentityAccessStore,
-  ) {}
+    private tracker: EventTracker,
+  ) {
+    // The price of the first coupon depends on the user's experiment variant: reload before showing it.
+    this.store.refreshCoupons().subscribe(() => {
+      this.tracker.track('coupon_viewed', { balance: this.identityStore.safeCoins() });
+    });
+  }
 
   canAfford(coupon: Coupon): boolean {
     return this.identityStore.safeCoins() >= coupon.costCoins;
@@ -52,8 +59,13 @@ export class CouponRedemptionPage {
     }
     this.redeemingId.set(coupon.id);
     this.redeemError.set(null);
+    const balanceBefore = this.identityStore.safeCoins();
+    const costShown = coupon.costCoins;
     this.store.redeemCoupon(coupon.id).subscribe({
-      next: () => this.redeemingId.set(null),
+      next: () => {
+        this.tracker.track('coupon_redeemed', { couponId: coupon.id, costShown, balanceBefore });
+        this.redeemingId.set(null);
+      },
       error: (err: unknown) => {
         this.redeemError.set(err instanceof Error ? err.message : 'No se pudo canjear el cupón');
         this.redeemingId.set(null);

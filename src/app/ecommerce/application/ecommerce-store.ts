@@ -1,6 +1,6 @@
 import { DestroyRef, Injectable, computed, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Observable, catchError, finalize, map, retry, switchMap, tap, throwError } from 'rxjs';
+import { Observable, catchError, finalize, map, of, retry, switchMap, tap, throwError } from 'rxjs';
 import { StoreProduct } from '../domain/model/store-product.entity';
 import { Coupon } from '../domain/model/coupon.entity';
 import { RedeemedCoupon } from '../domain/model/redeemed-coupon.entity';
@@ -570,6 +570,19 @@ export class EcommerceStore {
         this.loadingSignal.set(false);
       },
     });
+  }
+
+  /**
+   * Loads the coupons again. The price of the first coupon depends on the experiment variant of the
+   * signed-in user, so the list is refreshed when the coupon page opens instead of trusting the
+   * copy loaded when the store was created. Completes with the refreshed list, or with the list
+   * already held if the request fails.
+   */
+  refreshCoupons(): Observable<Coupon[]> {
+    return this.ecommerceApi.getCoupons().pipe(
+      tap((coupons) => this.couponsSignal.set(coupons)),
+      catchError(() => of(this.couponsSignal())),
+    );
   }
 
   private loadCoupons(): void {
