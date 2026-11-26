@@ -575,5 +575,20 @@
     "coinsText": "Passing a simulation also gives you SafeCoins. Spend them on discount coupons in the store to prepare your emergency kit for less.",
     "missionsTitle": "Complete missions",
     "missionsText": "Missions are small goals, like finishing a simulation or keeping a daily streak. Complete them to earn extra rewards and badges."
+  },
+  "exitSurvey": {
+    "title": "Before you go...",
+    "subtitle": "Why are you leaving this simulation? Your answer helps us improve it. You can skip this question.",
+    "reasons": {
+      "too-long": "It is too long",
+      "too-hard": "It is too hard",
+      "coins-unclear": "I did not understand how the coins work",
+      "interrupted": "I was interrupted",
+      "other": "Another reason"
+    },
+    "freeText": "Tell us more (optional)",
+    "privacy": "Your answer is linked only to an anonymous identifier, never to your name or e-mail.",
+    "skip": "Skip",
+    "send": "Send and leave"
   }
 }

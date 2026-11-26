@@ -1,0 +1,35 @@
+<h2 mat-dialog-title>{{ 'exitSurvey.title' | translate }}</h2>
+<mat-dialog-content data-testid="exit-survey">
+  <p>{{ 'exitSurvey.subtitle' | translate }}</p>
+  <mat-radio-group
+    class="exit-reasons"
+    style="display: grid; gap: 4px"
+    [value]="reason()"
+    (change)="reason.set($event.value)"
+    [attr.aria-label]="'exitSurvey.title' | translate"
+  >
+    @for (option of reasons; track option) {
+      <mat-radio-button [value]="option" [attr.data-testid]="'exit-reason-' + option">
+        {{ 'exitSurvey.reasons.' + option | translate }}
+      </mat-radio-button>
+    }
+  </mat-radio-group>
+  <mat-form-field appearance="outline" style="width: 100%; margin-top: 12px">
+    <mat-label>{{ 'exitSurvey.freeText' | translate }}</mat-label>
+    <textarea
+      matInput
+      rows="2"
+      maxlength="280"
+      name="freeText"
+      data-testid="exit-free-text"
+      [(ngModel)]="freeText"
+    ></textarea>
+  </mat-form-field>
+  <p style="font-size: 0.75rem; opacity: 0.7">{{ 'exitSurvey.privacy' | translate }}</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button type="button" data-testid="exit-skip" (click)="skip()">{{ 'exitSurvey.skip' | translate }}</button>
+  <button mat-flat-button color="primary" type="button" data-testid="exit-send" [disabled]="!reason()" (click)="send()">
+    {{ 'exitSurvey.send' | translate }}
+  </button>
+</mat-dialog-actions>
