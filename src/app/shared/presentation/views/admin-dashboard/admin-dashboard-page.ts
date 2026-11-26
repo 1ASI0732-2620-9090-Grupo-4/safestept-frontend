@@ -8,6 +8,7 @@ import { MedicalSimulationStore } from '../../../../medical-simulation/applicati
 import { GamificationStore } from '../../../../gamification/application/gamification-store';
 import { EcommerceStore } from '../../../../ecommerce/application/ecommerce-store';
 import { UserAdminStore } from '../../../../identity-access/application/user-admin-store';
+import { ExperimentProgressStore } from '../../../../experimentation/application/experiment-progress-store';
 
 @Component({
   selector: 'app-admin-dashboard-page',
@@ -20,6 +21,11 @@ export class AdminDashboardPage {
   private readonly gamificationStore = inject(GamificationStore);
   private readonly ecommerceStore = inject(EcommerceStore);
   private readonly userAdminStore = inject(UserAdminStore);
+  private readonly experimentProgressStore = inject(ExperimentProgressStore);
+
+  constructor() {
+    this.experimentProgressStore.load();
+  }
 
   protected readonly cards = [
     {
@@ -57,6 +63,12 @@ export class AdminDashboardPage {
       labelKey: 'adminDashboard.users',
       path: '/app/users',
       count: () => this.userAdminStore.users().length,
+    },
+    {
+      icon: 'science',
+      labelKey: 'adminDashboard.experiments',
+      path: '/app/admin/experiments',
+      count: () => this.experimentProgressStore.progress().length,
     },
   ];
 }

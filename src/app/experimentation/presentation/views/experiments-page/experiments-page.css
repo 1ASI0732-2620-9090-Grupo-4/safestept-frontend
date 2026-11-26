@@ -1,0 +1,31 @@
+.experiments-page {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.experiment-card {
+  padding: var(--space-3);
+}
+
+.variant-row {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) 110px;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+}
+
+.variant-count {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.hint {
+  margin: var(--space-3) 0 0;
+  color: var(--safe-gray-500);
+  font-size: 0.875rem;
+}
+
+.experiments-error {
+  color: var(--safe-danger);
+}
