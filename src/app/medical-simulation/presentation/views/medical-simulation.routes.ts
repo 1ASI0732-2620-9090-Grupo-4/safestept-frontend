@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { adminGuard } from '../../../identity-access/presentation/views/auth-guard/admin-guard';
+import { simulationExitGuard } from './simulation-detail-page/simulation-exit-guard';
 
 const simulationsPage = () =>
   import('./simulations-page/simulations-page').then((m) => m.SimulationsPage);
@@ -30,5 +31,10 @@ export const medicalSimulationRoutes: Routes = [
     loadComponent: medicalSimulationForm,
     title: 'SafeStep - Edit Simulations',
   },
-  { path: 'simulations/:id', loadComponent: simulationDetailPage, title: 'SafeStep - Simulations' },
+  {
+    path: 'simulations/:id',
+    loadComponent: simulationDetailPage,
+    canDeactivate: [simulationExitGuard],
+    title: 'SafeStep - Simulations',
+  },
 ];

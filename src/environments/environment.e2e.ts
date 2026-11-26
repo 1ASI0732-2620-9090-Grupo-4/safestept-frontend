@@ -1,6 +1,6 @@
 export const environment = {
   production: false,
-  platformProviderApiBaseUrl: 'http://127.0.0.1:8093/api/v1',
+  platformProviderApiBaseUrl: 'http://127.0.0.1:8095/api/v1',
   identityAccessEndpointPath: '',
   medicalSimulationsEndpointPath: '',
   gamificationEndpointPath: '/gamification',

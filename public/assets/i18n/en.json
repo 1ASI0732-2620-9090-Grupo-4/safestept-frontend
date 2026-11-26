@@ -214,7 +214,8 @@
     "coupons": "Coupons",
     "missions": "Missions",
     "badges": "Badges",
-    "users": "Users"
+    "users": "Users",
+    "experiments": "Experiments"
   },
   "dashboard": {
     "eyebrow": "Personal dashboard",
@@ -561,5 +562,48 @@
   },
   "app": {
     "title": "SafeStep"
+  },
+  "welcomeGuide": {
+    "eyebrow": "Welcome to SafeStep",
+    "skip": "Skip",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Got it",
+    "stepOf": "Step {{ current }} of {{ total }}",
+    "xpTitle": "Earn XP by practicing",
+    "xpText": "Every simulation you complete gives you XP. The more accurate your answers, the more XP you earn and the faster you level up.",
+    "coinsTitle": "Earn and spend SafeCoins",
+    "coinsText": "Passing a simulation also gives you SafeCoins. Spend them on discount coupons in the store to prepare your emergency kit for less.",
+    "missionsTitle": "Complete missions",
+    "missionsText": "Missions are small goals, like finishing a simulation or keeping a daily streak. Complete them to earn extra rewards and badges."
+  },
+  "exitSurvey": {
+    "title": "Before you go...",
+    "subtitle": "Why are you leaving this simulation? Your answer helps us improve it. You can skip this question.",
+    "reasons": {
+      "too-long": "It is too long",
+      "too-hard": "It is too hard",
+      "coins-unclear": "I did not understand how the coins work",
+      "interrupted": "I was interrupted",
+      "other": "Another reason"
+    },
+    "freeText": "Tell us more (optional)",
+    "privacy": "Your answer is linked only to an anonymous identifier, never to your name or e-mail.",
+    "skip": "Skip",
+    "send": "Send and leave"
+  },
+  "experiments": {
+    "title": "Experiments",
+    "subtitle": "How many users each variant has so far. Results are not shown until the experiment is closed.",
+    "names": {
+      "welcome-guide": "Welcome guide (Q1)",
+      "coupon-price": "First coupon price (Q7)"
+    },
+    "active": "Running",
+    "closed": "Closed",
+    "planned": "planned sample: {{ count }} per variant",
+    "variant": "Variant {{ name }}",
+    "noResults": "This panel only counts users. It shows no outcome and no comparison between variants.",
+    "download": "Download aggregated counts (CSV)"
   }
 }

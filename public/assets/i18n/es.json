@@ -214,7 +214,8 @@
     "coupons": "Cupones",
     "missions": "Misiones",
     "badges": "Insignias",
-    "users": "Usuarios"
+    "users": "Usuarios",
+    "experiments": "Experimentos"
   },
   "dashboard": {
     "eyebrow": "Dashboard personal",
@@ -561,5 +562,48 @@
   },
   "app": {
     "title": "SafeStep"
+  },
+  "welcomeGuide": {
+    "eyebrow": "Te damos la bienvenida a SafeStep",
+    "skip": "Omitir",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "finish": "Entendido",
+    "stepOf": "Paso {{ current }} de {{ total }}",
+    "xpTitle": "Gana XP practicando",
+    "xpText": "Cada simulación que completas te da XP. Cuanto más precisas sean tus respuestas, más XP ganas y más rápido subes de nivel.",
+    "coinsTitle": "Gana y gasta SafeCoins",
+    "coinsText": "Aprobar una simulación también te da SafeCoins. Gástalas en cupones de descuento de la tienda para armar tu botiquín gastando menos.",
+    "missionsTitle": "Completa misiones",
+    "missionsText": "Las misiones son metas pequeñas, como terminar una simulación o mantener una racha diaria. Complétalas para ganar recompensas extra e insignias."
+  },
+  "exitSurvey": {
+    "title": "Antes de irte...",
+    "subtitle": "¿Por qué sales de esta simulación? Tu respuesta nos ayuda a mejorarla. Puedes omitir esta pregunta.",
+    "reasons": {
+      "too-long": "Es muy larga",
+      "too-hard": "Es muy difícil",
+      "coins-unclear": "No entendí cómo funcionan las monedas",
+      "interrupted": "Me interrumpieron",
+      "other": "Otro motivo"
+    },
+    "freeText": "Cuéntanos más (opcional)",
+    "privacy": "Tu respuesta se asocia solo a un identificador anónimo, nunca a tu nombre ni a tu correo.",
+    "skip": "Omitir",
+    "send": "Enviar y salir"
+  },
+  "experiments": {
+    "title": "Experimentos",
+    "subtitle": "Cuántos usuarios tiene cada variante hasta ahora. Los resultados no se muestran hasta cerrar el experimento.",
+    "names": {
+      "welcome-guide": "Guía de bienvenida (Q1)",
+      "coupon-price": "Precio del primer cupón (Q7)"
+    },
+    "active": "En curso",
+    "closed": "Cerrado",
+    "planned": "muestra planificada: {{ count }} por variante",
+    "variant": "Variante {{ name }}",
+    "noResults": "Este panel solo cuenta usuarios. No muestra resultados ni comparaciones entre variantes.",
+    "download": "Descargar conteos agregados (CSV)"
   }
 }

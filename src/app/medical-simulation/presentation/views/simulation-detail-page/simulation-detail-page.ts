@@ -2,6 +2,8 @@ import { Component, inject, computed, signal } from '@angular/core';
 import { LowerCasePipe } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { RouterLink } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
+import { firstValueFrom } from 'rxjs';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -11,6 +13,13 @@ import { MedicalSimulationStore } from '../../../application/medical-simulation-
 import { EcommerceStore } from '../../../../ecommerce/application/ecommerce-store';
 import { IdentityAccessStore } from '../../../../identity-access/application/identity-access-store';
 import { GamificationStore } from '../../../../gamification/application/gamification-store';
+import { EventTracker } from '../../../../experimentation/application/event-tracker';
+import { UsageEventProperties } from '../../../../experimentation/domain/model/usage-event';
+import { ExitSurveyAnswer, ExitSurveyDialog } from '../../components/exit-survey-dialog/exit-survey-dialog';
+import { ConfirmsExit } from './simulation-exit-guard';
+
+/** Simulations for which the exit question was already shown during this visit to the application. */
+const promptedSimulations = new Set<string>();
 
 @Component({
   selector: 'app-simulation-detail-page',
@@ -26,7 +35,7 @@ import { GamificationStore } from '../../../../gamification/application/gamifica
   templateUrl: './simulation-detail-page.html',
   styleUrl: './simulation-detail-page.css',
 })
-export class SimulationDetailPage {
+export class SimulationDetailPage implements ConfirmsExit {
   protected readonly Math = Math;
 
   private readonly route = inject(ActivatedRoute);
@@ -34,6 +43,8 @@ export class SimulationDetailPage {
   private readonly ecommerceStore = inject(EcommerceStore);
   private readonly identityAccessStore = inject(IdentityAccessStore);
   private readonly gamificationStore = inject(GamificationStore);
+  private readonly dialog = inject(MatDialog);
+  private readonly tracker = inject(EventTracker);
 
   private readonly simulationId = signal<string | null>(null);
 
@@ -80,7 +91,38 @@ export class SimulationDetailPage {
   }
 
   protected selectOption(stepId: string, optionId: string): void {
+    this.trackAnswer(stepId, optionId);
     this.selectedOptions.update((current) => ({ ...current, [stepId]: optionId }));
+  }
+
+  /**
+   * Called when the user leaves the page. If they answered some steps and did not finish, asks
+   * once per simulation why they are leaving (US62). The answer is optional and the user always
+   * leaves, so the question never blocks navigation.
+   */
+  async confirmExit(): Promise<boolean> {
+    const current = this.simulation();
+    if (!current || this.completed() || this.savingReward() || this.answeredCount() === 0) return true;
+    if (promptedSimulations.has(current.id)) return true;
+    promptedSimulations.add(current.id);
+
+    const stepIndex = this.answeredCount();
+    this.tracker.track('simulation_exit_prompted', { stepIndex });
+    const answer = await firstValueFrom(
+      this.dialog
+        .open<ExitSurveyDialog, void, ExitSurveyAnswer | null>(ExitSurveyDialog, { width: '440px', autoFocus: false })
+        .afterClosed(),
+    );
+    if (answer) {
+      const properties: UsageEventProperties = {
+        reason: answer.reason,
+        hasFreeText: answer.freeText.length > 0,
+        stepIndex,
+      };
+      if (answer.freeText.length > 0) properties['freeText'] = answer.freeText;
+      this.tracker.track('simulation_exit_reason', properties);
+    }
+    return true;
   }
 
   protected finish(): void {
@@ -90,6 +132,25 @@ export class SimulationDetailPage {
 
   protected optionClass(stepId: string, optionId: string, correctOptionId: string): string {
     return this.medicalSimulationStore.getOptionClass(this.selectedOptions(), stepId, optionId, correctOptionId);
+  }
+
+  private trackAnswer(stepId: string, optionId: string): void {
+    const current = this.simulation();
+    if (!current || stepId in this.selectedOptions()) return;
+    if (this.answeredCount() === 0) {
+      this.tracker.track('simulation_started', {
+        simulationId: current.id,
+        emergencyType: current.emergencyType,
+        difficulty: current.difficulty,
+        entryPoint: this.route.snapshot.queryParamMap.get('from') ?? 'catalog',
+      });
+    }
+    const stepNumber = current.steps.findIndex((step) => step.id === stepId) + 1;
+    const step = current.steps.find((candidate) => candidate.id === stepId);
+    this.tracker.track('simulation_step_answered', {
+      stepIndex: stepNumber,
+      correct: step?.correctOptionId === optionId,
+    });
   }
 
   private saveReward(): void {
@@ -126,6 +187,15 @@ export class SimulationDetailPage {
     this.identityAccessStore.updateSafeCoinsLocally(reward.nextBalance);
     this.medicalSimulationStore.completeAttempt(reward.attempt).subscribe({
       next: () => {
+        this.tracker.track('simulation_completed', {
+          simulationId: current.id,
+          accuracy: accuracyPercent,
+          passed: reward.transaction.successful,
+          attemptNumber: reward.transaction.attemptNumber,
+          earnedCoins: reward.earnedCoins,
+          multiplier: reward.multiplier,
+          passThreshold: 70,
+        });
         this.completed.set(true);
         this.gamificationStore.refresh();
         this.identityAccessStore.refreshGamificationSummary().subscribe();
