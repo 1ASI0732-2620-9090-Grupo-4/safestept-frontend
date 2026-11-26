@@ -3,6 +3,7 @@ import { Observable, catchError, map, of, switchMap } from 'rxjs';
 import { AuthSessionStorage } from '../../identity-access/infrastructure/auth-session-storage';
 import { ExperimentationApi } from '../infrastructure/experimentation-api';
 import { ExperimentStore } from './experiment-store';
+import { environment } from '../../../environments/environment';
 import { PendingUsageEvent, UsageEvent, UsageEventName, UsageEventProperties } from '../domain/model/usage-event';
 
 const SESSION_KEY = 'safestep.sessionId';
@@ -10,6 +11,14 @@ const APP_VERSION = '1.0.0';
 const FLUSH_INTERVAL_MS = 5000;
 const MAX_BATCH = 50;
 const MAX_QUEUE = 200;
+// Events that mark the end of something the user may leave right after (answering the exit question,
+// closing the guide, redeeming a coupon, finishing a simulation): they are sent at once, not with the next batch.
+const IMMEDIATE_EVENTS: ReadonlySet<UsageEventName> = new Set<UsageEventName>([
+  'simulation_exit_reason',
+  'welcome_guide_dismissed',
+  'coupon_redeemed',
+  'simulation_completed',
+]);
 
 /**
  * Collects the usage events of the tracking plan and sends them to the backend in batches (TS34).
@@ -29,7 +38,7 @@ export class EventTracker {
   ) {
     if (typeof document !== 'undefined') {
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') this.flush().subscribe();
+        if (document.visibilityState === 'hidden') this.flushWhenLeaving();
       });
     }
   }
@@ -44,7 +53,7 @@ export class EventTracker {
     if (this.queue.length >= MAX_QUEUE) this.queue.shift();
     this.queue.push({ eventId: this.newId(), name, occurredAt: new Date().toISOString(), properties });
     this.startTimer();
-    if (this.queue.length >= MAX_BATCH) this.flush().subscribe();
+    if (this.queue.length >= MAX_BATCH || IMMEDIATE_EVENTS.has(name)) this.flush().subscribe();
   }
 
   /** Sends the queued events now. It always completes, even if the send fails. */
@@ -74,15 +83,30 @@ export class EventTracker {
     }
   }
 
-  private send(): Observable<unknown> {
+  /**
+   * When the page is hidden or closed the browser may cancel a normal request, so the events still
+   * waiting are sent with a keep-alive request that is allowed to finish after the page is gone.
+   */
+  private flushWhenLeaving(): void {
+    const token = this.session.getAccessToken();
     const userKey = this.store.userKey();
-    if (!userKey) {
-      this.queue = [];
-      return of(null);
+    if (!token || !userKey || this.queue.length === 0 || typeof fetch === 'undefined') return;
+    const events = this.complete(this.queue.splice(0, MAX_BATCH), userKey);
+    try {
+      void fetch(`${environment.platformProviderApiBaseUrl}/analytics/events`, {
+        method: 'POST',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ events }),
+      }).catch(() => undefined);
+    } catch {
+      // Losing the last events of a visit is acceptable; it must never affect the user.
     }
-    const batch = this.queue.splice(0, MAX_BATCH);
+  }
+
+  private complete(batch: PendingUsageEvent[], userKey: string): UsageEvent[] {
     const assignments = this.store.activeAssignments();
-    const events: UsageEvent[] = batch.map((event) => ({
+    return batch.map((event) => ({
       ...event,
       userKey,
       sessionId: this.sessionId(),
@@ -90,6 +114,15 @@ export class EventTracker {
       appVersion: APP_VERSION,
       assignments,
     }));
+  }
+
+  private send(): Observable<unknown> {
+    const userKey = this.store.userKey();
+    if (!userKey) {
+      this.queue = [];
+      return of(null);
+    }
+    const events = this.complete(this.queue.splice(0, MAX_BATCH), userKey);
     return this.api.sendEvents(events).pipe(
       catchError(() => this.api.sendEvents(events).pipe(catchError(() => of(null)))),
     );

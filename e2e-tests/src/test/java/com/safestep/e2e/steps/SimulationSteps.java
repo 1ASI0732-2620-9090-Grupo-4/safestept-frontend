@@ -9,8 +9,10 @@ import com.safestep.e2e.support.Browser;
 import com.safestep.e2e.support.Journey;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import java.time.Duration;
 import java.util.List;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 /** Plays a simulation in the browser and checks the reward that the result panel announces. */
 public class SimulationSteps {
@@ -67,6 +69,11 @@ public class SimulationSteps {
       WebElement question = browser.driver().findElements(SimulationPages.STEP_CARD).get(index);
       // Picking any option reveals which one is correct; then the correct one is picked.
       browser.click(question.findElements(SimulationPages.OPTION).get(0));
+      // The correct option is marked once the page has rendered the answer, so wait for it instead of looking it up at once.
+      final int answered = index;
+      new WebDriverWait(browser.driver(), Duration.ofSeconds(10)).until(driver ->
+          !browser.driver().findElements(SimulationPages.STEP_CARD).get(answered)
+              .findElements(SimulationPages.CORRECT_OPTION).isEmpty());
       browser.click(browser.driver().findElements(SimulationPages.STEP_CARD).get(index)
           .findElement(SimulationPages.CORRECT_OPTION));
     }
