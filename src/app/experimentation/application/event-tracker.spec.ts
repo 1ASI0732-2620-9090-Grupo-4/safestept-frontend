@@ -97,6 +97,15 @@ describe('EventTracker', () => {
     http.expectNone(EVENTS_URL);
   });
 
+  it('sends at once the events that close something the user may leave right after', () => {
+    tracker.track('simulation_exit_reason', { reason: 'too-long', hasFreeText: false, stepIndex: 1 });
+
+    answerExperiments();
+    const request = http.expectOne(EVENTS_URL);
+    expect(request.request.body.events[0].name).toBe('simulation_exit_reason');
+    request.flush({ accepted: 1, duplicates: 0, rejected: [] });
+  });
+
   it('does not ask for anything when the queue is empty', () => {
     tracker.flush().subscribe();
     http.expectNone(ME_URL);

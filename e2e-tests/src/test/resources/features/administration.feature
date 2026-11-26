@@ -6,7 +6,7 @@ Feature: Administration panel access
     Given an administrator who is signed in
     Then the administration entry is available in the navigation
     When the administrator opens the administration panel
-    Then the administration panel shows 6 management cards
+    Then the administration panel shows 7 management cards
 
   Scenario: A regular player cannot reach the administration panel
     Given a registered player who is signed in

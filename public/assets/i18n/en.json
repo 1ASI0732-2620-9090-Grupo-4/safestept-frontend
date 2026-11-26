@@ -214,7 +214,8 @@
     "coupons": "Coupons",
     "missions": "Missions",
     "badges": "Badges",
-    "users": "Users"
+    "users": "Users",
+    "experiments": "Experiments"
   },
   "dashboard": {
     "eyebrow": "Personal dashboard",
@@ -590,5 +591,19 @@
     "privacy": "Your answer is linked only to an anonymous identifier, never to your name or e-mail.",
     "skip": "Skip",
     "send": "Send and leave"
+  },
+  "experiments": {
+    "title": "Experiments",
+    "subtitle": "How many users each variant has so far. Results are not shown until the experiment is closed.",
+    "names": {
+      "welcome-guide": "Welcome guide (Q1)",
+      "coupon-price": "First coupon price (Q7)"
+    },
+    "active": "Running",
+    "closed": "Closed",
+    "planned": "planned sample: {{ count }} per variant",
+    "variant": "Variant {{ name }}",
+    "noResults": "This panel only counts users. It shows no outcome and no comparison between variants.",
+    "download": "Download aggregated counts (CSV)"
   }
 }
