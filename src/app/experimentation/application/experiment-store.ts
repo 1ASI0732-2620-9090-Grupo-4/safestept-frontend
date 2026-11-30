@@ -1,6 +1,7 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { Observable, catchError, finalize, map, of, shareReplay, tap } from 'rxjs';
 import { ExperimentationApi } from '../infrastructure/experimentation-api';
+import { ConsentStore } from './consent-store';
 import { WELCOME_GUIDE_EXPERIMENT } from '../domain/model/experiment';
 
 /**
@@ -21,10 +22,13 @@ export class ExperimentStore {
 
   /** True when the user belongs to the variant that sees the welcome guide (question Q1). */
   readonly seesWelcomeGuide = computed(
-    () => this.activeSignal()[WELCOME_GUIDE_EXPERIMENT] === true && this.assignmentsSignal()[WELCOME_GUIDE_EXPERIMENT] === 'B',
+    () =>
+      !this.consent.isDeclined() &&
+      this.activeSignal()[WELCOME_GUIDE_EXPERIMENT] === true &&
+      this.assignmentsSignal()[WELCOME_GUIDE_EXPERIMENT] === 'B',
   );
 
-  constructor(private api: ExperimentationApi) {}
+  constructor(private api: ExperimentationApi, private consent: ConsentStore) {}
 
   /** Loads the key and the variants once; later calls reuse the result. A failure leaves the standard experience. */
   load(): Observable<void> {

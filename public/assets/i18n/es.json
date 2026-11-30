@@ -526,7 +526,7 @@
     "title": "Términos y Condiciones",
     "back": "Volver al acceso",
     "languageNote": "Este acuerdo está redactado en español.",
-    "consent": "Al crear tu cuenta aceptas los",
+    "consent": "Al crear tu cuenta aceptas el registro de uso con fines de mejora del producto y los",
     "link": "Términos y Condiciones"
   },
   "auth": {
@@ -576,6 +576,15 @@
     "coinsText": "Aprobar una simulación también te da SafeCoins. Gástalas en cupones de descuento de la tienda para armar tu botiquín gastando menos.",
     "missionsTitle": "Completa misiones",
     "missionsText": "Las misiones son metas pequeñas, como terminar una simulación o mantener una racha diaria. Complétalas para ganar recompensas extra e insignias."
+  },
+  "experimentNotice": {
+    "title": "Cómo usamos los datos de uso de SafeStep",
+    "what": "Registramos qué pantallas ves y cómo avanzas en las simulaciones, y, si abandonas una, el motivo que elijas. Para ello usamos una clave seudónima: no guardamos tu nombre ni tu correo en esos registros.",
+    "why": "Los usamos solo para mejorar SafeStep, por ejemplo para probar si una guía de bienvenida o el precio de un cupón ayudan a aprender mejor. Algunas personas pueden ver una pantalla distinta a la de otras.",
+    "delete": "Los registros se eliminarán a los 90 días de cerrar el experimento y puedes pedir que se borren antes. Encuentra cómo en la sección de privacidad de los",
+    "link": "Términos y Condiciones",
+    "accept": "Entendido",
+    "decline": "No quiero participar"
   },
   "exitSurvey": {
     "title": "Antes de irte...",

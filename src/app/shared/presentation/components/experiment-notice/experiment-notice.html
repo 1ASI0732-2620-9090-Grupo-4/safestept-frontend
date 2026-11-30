@@ -1,0 +1,28 @@
+@if (visible()) {
+  <mat-card class="experiment-notice" appearance="outlined" data-testid="experiment-notice">
+    <mat-card-content>
+      <div class="notice-body">
+        <mat-icon class="notice-icon">privacy_tip</mat-icon>
+        <div>
+          <h3>{{ 'experimentNotice.title' | translate }}</h3>
+          <p>{{ 'experimentNotice.what' | translate }}</p>
+          <p>{{ 'experimentNotice.why' | translate }}</p>
+          <p>
+            {{ 'experimentNotice.delete' | translate }}
+            <a routerLink="/terms" fragment="privacidad" target="_blank" data-testid="experiment-notice-link">
+              {{ 'experimentNotice.link' | translate }}
+            </a>
+          </p>
+        </div>
+      </div>
+      <div class="notice-actions">
+        <button mat-stroked-button type="button" data-testid="experiment-notice-decline" (click)="decline()">
+          {{ 'experimentNotice.decline' | translate }}
+        </button>
+        <button mat-flat-button color="primary" type="button" data-testid="experiment-notice-accept" (click)="accept()">
+          {{ 'experimentNotice.accept' | translate }}
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+}
