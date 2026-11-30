@@ -8,7 +8,7 @@
     </div>
 
     <h1>{{ 'terms.title' | translate }}</h1>
-    <p class="terms-meta"><strong>Versión del acuerdo:</strong> 1.0 · <strong>Fecha de redacción:</strong> 8 de octubre de 2026</p>
+    <p class="terms-meta"><strong>Versión del acuerdo:</strong> 1.1 · <strong>Fecha de redacción:</strong> 8 de octubre de 2026 · <strong>Última actualización:</strong> 30 de noviembre de 2026</p>
     <p class="terms-note">{{ 'terms.languageNote' | translate }}</p>
     <p>Este acuerdo establece los derechos, las obligaciones y las restricciones aplicables a las personas que usan la plataforma SafeStep, para que el uso del servicio sea transparente. Está redactado en lenguaje claro y describe el servicio tal como está implementado y desplegado, sin prometer capacidades que el producto no tiene. SafeStep se ofrece como <strong>piloto académico</strong> del curso Diseño de Experimentos de Ingeniería de Software de la UPC, desarrollado por el equipo Chronos; durante el piloto no se ofrecen planes comerciales.</p>
 
@@ -52,7 +52,7 @@
         <tbody>
           <tr><td>Infraestructura</td><td>Servicios en el plan gratuito de Render (región Frankfurt, Unión Europea)</td></tr>
           <tr><td>Suspensión por inactividad</td><td>El backend se suspende tras unos 15 minutos sin tráfico; la primera petición posterior tarda al menos 50 segundos y puede tardar varios minutos mientras la aplicación arranca</td></tr>
-          <tr><td>Base de datos</td><td>Plan gratuito con fecha de caducidad (7 de noviembre de 2026); pasada esa fecha los datos pueden eliminarse si no se migra a un plan de pago</td></tr>
+          <tr><td>Base de datos</td><td>Plan gratuito con fecha de caducidad (7 de diciembre de 2026, según el panel de Render); pasada esa fecha los datos pueden eliminarse si no se migra a un plan de pago</td></tr>
           <tr><td>Copias de seguridad</td><td>No se garantizan copias de seguridad de los datos</td></tr>
           <tr><td>Mantenimiento</td><td>Puede interrumpirse el servicio para actualizar la aplicación o por mantenimiento de la plataforma de alojamiento, sin aviso previo</td></tr>
           <tr><td>Soporte</td><td>Por el canal indicado en la sección 11, sin tiempos de respuesta garantizados</td></tr>
@@ -120,6 +120,9 @@
         <tbody>
           <tr><td>Datos que se tratan</td><td>Usuario o correo, nombre y apellido, datos de contacto y dirección si la persona los registra, progreso (XP, nivel, racha), intentos de simulación y puntajes, movimientos de SafeCoins, cupones, carrito y órdenes, y registros técnicos del servidor</td></tr>
           <tr><td>Finalidad</td><td>Crear y mantener la cuenta, mostrar el progreso, calcular recompensas, procesar compras de prueba, mantener la seguridad y evaluar el piloto académico</td></tr>
+          <tr id="registro-de-uso"><td>Registro de uso y experimentos</td><td>Para mejorar el producto, la aplicación web registra eventos de uso (por ejemplo, qué pantallas se ven, cómo avanza una simulación o qué motivo se elige al abandonarla) y puede mostrar una pantalla distinta a algunas personas para comparar dos versiones. Cada evento lleva una clave seudónima derivada con una sal y no incluye el nombre, el correo ni otros datos de contacto. El texto libre que se escribe como motivo de abandono se guarda aparte, con la misma clave. Las cuentas de administración no se registran</td></tr>
+          <tr><td>Participación voluntaria</td><td>La primera vez que se entra a la aplicación se muestra un aviso con esta información. La persona puede elegir «No quiero participar» y, desde ese momento, la aplicación deja de registrar su uso y de mostrarle pantallas de prueba. La decisión se guarda en el navegador; si se usa otro navegador, el aviso vuelve a mostrarse</td></tr>
+          <tr><td>Plazo de eliminación</td><td>Los registros de uso se eliminarán a los 90 días de cerrar el experimento al que pertenecen. Quien quiera que se borren antes puede pedirlo por el canal de contacto de la sección 11, indicando su usuario</td></tr>
           <tr><td>Base del tratamiento</td><td>Consentimiento otorgado al registrarse y al aceptar este acuerdo</td></tr>
           <tr><td>Terceros</td><td>Render (alojamiento, Unión Europea) y Stripe (procesamiento de pagos); cada uno aplica sus propias políticas</td></tr>
           <tr><td>Seguridad</td><td>Contraseñas cifradas con BCrypt, comunicación por HTTPS, acceso a la base de datos solo desde la red privada de la plataforma y control de acceso por roles</td></tr>
@@ -147,6 +150,7 @@
         <thead><tr><th>Versión</th><th>Fecha</th><th>Cambios</th></tr></thead>
         <tbody>
           <tr><td>1.0</td><td>8 de octubre de 2026</td><td>Redacción inicial del acuerdo para el piloto académico</td></tr>
+          <tr><td>1.1</td><td>30 de noviembre de 2026</td><td>Se agrega el registro de uso y los experimentos de mejora, la participación voluntaria y el plazo de eliminación (sección 9) y se actualiza la fecha de caducidad de la base de datos</td></tr>
         </tbody>
       </table>
     </div>

@@ -37,6 +37,21 @@ Feature: Experiments of chapter 8
       | A       |
       | B       |
 
+  @notice
+  Scenario: A new player sees the usage notice and accepts it
+    Given a registered player who is signed in
+    Then the dashboard shows the usage notice
+    When the player accepts the usage notice
+    Then the usage notice is no longer shown
+
+  @notice
+  Scenario: A player who declines the usage notice no longer sees the welcome guide
+    Given a new player who belongs to variant "B" of the "welcome-guide" experiment
+    And a registered player who is signed in
+    When the player declines the usage notice
+    Then the usage notice is no longer shown
+    And the welcome guide is no longer shown
+
   @exit-survey
   Scenario: A player who leaves a simulation unfinished is asked why and can skip the question
     Given a registered player who is signed in

@@ -526,7 +526,7 @@
     "title": "Terms and Conditions",
     "back": "Back to sign in",
     "languageNote": "This agreement is written in Spanish.",
-    "consent": "By creating your account you accept the",
+    "consent": "By creating your account you accept the usage records used to improve the product and the",
     "link": "Terms and Conditions"
   },
   "auth": {
@@ -576,6 +576,15 @@
     "coinsText": "Passing a simulation also gives you SafeCoins. Spend them on discount coupons in the store to prepare your emergency kit for less.",
     "missionsTitle": "Complete missions",
     "missionsText": "Missions are small goals, like finishing a simulation or keeping a daily streak. Complete them to earn extra rewards and badges."
+  },
+  "experimentNotice": {
+    "title": "How we use SafeStep usage data",
+    "what": "We record which screens you see and how you progress in the simulations and, if you leave one, the reason you choose. We use a pseudonymous key: we do not store your name or email in those records.",
+    "why": "We use them only to improve SafeStep, for example to test whether a welcome guide or the price of a coupon helps people learn better. Some people may see a different screen than others.",
+    "delete": "The records will be deleted 90 days after the experiment ends and you can ask for them to be deleted earlier. Find out how in the privacy section of the",
+    "link": "Terms and Conditions",
+    "accept": "Got it",
+    "decline": "I do not want to take part"
   },
   "exitSurvey": {
     "title": "Before you go...",
