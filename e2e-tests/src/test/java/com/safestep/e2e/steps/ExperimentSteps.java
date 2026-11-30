@@ -23,6 +23,9 @@ public class ExperimentSteps {
   private static final By GUIDE = By.cssSelector("[data-testid='welcome-guide']");
   private static final By GUIDE_NEXT = By.cssSelector("[data-testid='welcome-guide-next']");
   private static final By GUIDE_SKIP = By.cssSelector("[data-testid='welcome-guide-skip']");
+  private static final By NOTICE = By.cssSelector("[data-testid='experiment-notice']");
+  private static final By NOTICE_ACCEPT = By.cssSelector("[data-testid='experiment-notice-accept']");
+  private static final By NOTICE_DECLINE = By.cssSelector("[data-testid='experiment-notice-decline']");
   private static final By EXIT_SURVEY = By.cssSelector("[data-testid='exit-survey']");
   private static final By EXIT_SKIP = By.cssSelector("[data-testid='exit-skip']");
   private static final By EXIT_SEND = By.cssSelector("[data-testid='exit-send']");
@@ -77,6 +80,27 @@ public class ExperimentSteps {
   public void theWelcomeGuideIsNoLongerShown() {
     new WebDriverWait(browser.driver(), TIMEOUT).until(driver -> !browser.isPresent(GUIDE));
     assertThat(browser.isPresent(GUIDE)).isFalse();
+  }
+
+  @Then("the dashboard shows the usage notice")
+  public void theDashboardShowsTheUsageNotice() {
+    assertThat(browser.waitVisible(NOTICE).isDisplayed()).isTrue();
+  }
+
+  @When("the player accepts the usage notice")
+  public void thePlayerAcceptsTheUsageNotice() {
+    browser.click(browser.waitClickable(NOTICE_ACCEPT));
+  }
+
+  @When("the player declines the usage notice")
+  public void thePlayerDeclinesTheUsageNotice() {
+    browser.click(browser.waitClickable(NOTICE_DECLINE));
+  }
+
+  @Then("the usage notice is no longer shown")
+  public void theUsageNoticeIsNoLongerShown() {
+    new WebDriverWait(browser.driver(), TIMEOUT).until(driver -> !browser.isPresent(NOTICE));
+    assertThat(browser.isPresent(NOTICE)).isFalse();
   }
 
   @When("the player answers the first question of a simulation and leaves it unfinished")

@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable, catchError, map, of, switchMap } from 'rxjs';
 import { AuthSessionStorage } from '../../identity-access/infrastructure/auth-session-storage';
 import { ExperimentationApi } from '../infrastructure/experimentation-api';
+import { ConsentStore } from './consent-store';
 import { ExperimentStore } from './experiment-store';
 import { environment } from '../../../environments/environment';
 import { PendingUsageEvent, UsageEvent, UsageEventName, UsageEventProperties } from '../domain/model/usage-event';
@@ -35,6 +36,7 @@ export class EventTracker {
     private api: ExperimentationApi,
     private store: ExperimentStore,
     private session: AuthSessionStorage,
+    private consent: ConsentStore,
   ) {
     if (typeof document !== 'undefined') {
       document.addEventListener('visibilitychange', () => {
@@ -45,11 +47,13 @@ export class EventTracker {
 
   /**
    * Queues an event; it is sent with the next batch. Nothing is recorded without a session, and
-   * administrator accounts are excluded from the experiments (section 8.2.4).
+   * administrator accounts are excluded from the experiments (section 8.2.4). A person who chose not
+   * to take part in the notice about the usage records is not recorded either.
    */
   track(name: UsageEventName, properties: UsageEventProperties = {}): void {
     if (!this.session.getAccessToken()) return;
     if (this.session.getUser()?.roles?.includes('ROLE_ADMIN')) return;
+    if (this.consent.isDeclined()) return;
     if (this.queue.length >= MAX_QUEUE) this.queue.shift();
     this.queue.push({ eventId: this.newId(), name, occurredAt: new Date().toISOString(), properties });
     this.startTimer();

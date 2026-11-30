@@ -13,6 +13,7 @@ import { EcommerceStore } from '../../../../ecommerce/application/ecommerce-stor
 import { StatisticsStore } from '../../../../statistics/application/statistics-store';
 import { MedicalSimulation } from '../../../../medical-simulation/domain/model/medical-simulation.entity';
 import { ExperimentStore } from '../../../../experimentation/application/experiment-store';
+import { ExperimentNotice } from '../../components/experiment-notice/experiment-notice';
 import { WelcomeGuide } from '../../components/welcome-guide/welcome-guide';
 
 const GUIDE_DISMISSED_KEY = 'safestep.welcomeGuide.dismissed.';
@@ -27,6 +28,7 @@ const GUIDE_DISMISSED_KEY = 'safestep.welcomeGuide.dismissed.';
     MatIconModule,
     MatProgressBarModule,
     TranslatePipe,
+    ExperimentNotice,
     WelcomeGuide,
   ],
   templateUrl: './dashboard-page.html',

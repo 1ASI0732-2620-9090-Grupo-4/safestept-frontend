@@ -3,6 +3,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { AuthSessionStorage } from '../../identity-access/infrastructure/auth-session-storage';
 import { environment } from '../../../environments/environment';
+import { ConsentStore } from './consent-store';
 import { EventTracker } from './event-tracker';
 import { ExperimentStore } from './experiment-store';
 
@@ -17,6 +18,7 @@ describe('EventTracker', () => {
   let roles: string[];
 
   beforeEach(() => {
+    localStorage.clear();
     token = 'access-token';
     roles = ['ROLE_USER'];
     TestBed.configureTestingModule({
@@ -25,7 +27,7 @@ describe('EventTracker', () => {
         provideHttpClientTesting(),
         {
           provide: AuthSessionStorage,
-          useValue: { getAccessToken: () => token, getUser: () => ({ roles }) },
+          useValue: { getAccessToken: () => token, getUser: () => ({ username: 'ana', roles }) },
         },
       ],
     });
@@ -35,6 +37,7 @@ describe('EventTracker', () => {
   });
 
   afterEach(() => {
+    localStorage.clear();
     tracker.reset();
     http.verify();
   });
@@ -56,6 +59,13 @@ describe('EventTracker', () => {
 
   it('does not record the events of an administrator', () => {
     roles = ['ROLE_ADMIN'];
+    tracker.track('coupon_viewed', { balance: 10 });
+    tracker.flush().subscribe();
+    http.expectNone(EVENTS_URL);
+  });
+
+  it('records nothing for a person who chose not to take part', () => {
+    TestBed.inject(ConsentStore).decline();
     tracker.track('coupon_viewed', { balance: 10 });
     tracker.flush().subscribe();
     http.expectNone(EVENTS_URL);
